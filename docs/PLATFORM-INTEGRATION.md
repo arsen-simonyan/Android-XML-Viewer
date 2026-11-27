@@ -1,6 +1,6 @@
 # Системная интеграция
 
-- **Linux.** DEB содержит Desktop Entry и PNG-иконку. MimeType объявляет XML и SVG. Exec с %F принимает несколько путей из файлового менеджера. Удаление выполняет менеджер пакетов.
+- **Linux.** DEB устанавливает Desktop Entry в `/usr/share/applications` и содержит PNG-иконку. MimeType объявляет XML и SVG. Exec с %F принимает несколько путей из файлового менеджера. Запись принадлежит пакету и удаляется dpkg.
 - **Windows.** MSI содержит launcher и ICO. Пакет регистрирует XML и SVG в SupportedTypes своего приложения в профиле пользователя. Команду открытия и список типов удаляет MSI.
 - **macOS.** DMG содержит приложение с ICNS и типами public.xml и public.svg-image. Finder может предложить приложение как Viewer с Alternate rank. OpenFilesHandler обрабатывает события открытия. Для Intel и Apple Silicon подготовлены отдельные сборки.
 

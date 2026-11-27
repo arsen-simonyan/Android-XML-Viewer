@@ -95,6 +95,7 @@ jobs:
           name: ${{ matrix.arch }}
           path: release/*
           retention-days: 1
+          compression-level: 0
           if-no-files-found: error
 
   release:

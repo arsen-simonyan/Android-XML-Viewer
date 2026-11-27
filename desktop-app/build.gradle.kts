@@ -69,11 +69,9 @@ compose.desktop {
             linux {
                 packageName = "android-xml-viewer"
                 menuGroup = "Graphics"
-                debMaintainer = "Android XML Viewer <support@example.invalid>"
+                debMaintainer = "support@example.invalid"
                 iconFile.set(rootProject.file("packaging/icons/app.png"))
                 shortcut = true
-                fileAssociation("application/xml", "xml", "XML document")
-                fileAssociation("image/svg+xml", "svg", "SVG image")
             }
             windows {
                 menu = true

@@ -4,4 +4,6 @@
 
 Для DEB запустите `packaging/smoke-unix.sh path/to/package.deb`. Скрипт проверяет Desktop Entry, содержимое пакета, запускает приложение в сетевой изоляции без JAVA_HOME и переменных SDK и анализирует PNG. На macOS этот скрипт монтирует DMG. Windows workflow устанавливает MSI, проверяет Open With и PNG и удаляет пакет.
 
+Установка, рендер и удаление DEB также проверены в чистом контейнере Ubuntu 24.04 с отключённой сетью. После удаления Desktop Entry отсутствует, а исходный файл настроек MIME не меняется.
+
 В GUI откройте два файла из samples, проверьте Preview, XML Source и Split, измените XML на диске и вызовите PNG-экспорт. Для фокуса Android TV откройте `layout/focus_tv.xml`, выберите TV-профиль, Button и Focused.

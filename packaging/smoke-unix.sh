@@ -14,7 +14,7 @@ trap cleanup EXIT
 if [[ $package_file == *.deb ]]; then
     dpkg-deb --contents "$package_file" > "$temporary/package.list"
     dpkg-deb -x "$package_file" "$temporary"
-    entry=$(find "$temporary" -type f -name '*.desktop' -print -quit)
+    entry=$(find "$temporary/usr/share/applications" -type f -name '*.desktop' -print -quit)
     test -f "$entry"
     grep -Eq '^MimeType=.*application/xml' "$entry"
     grep -Eq '^MimeType=.*image/svg\+xml' "$entry"
