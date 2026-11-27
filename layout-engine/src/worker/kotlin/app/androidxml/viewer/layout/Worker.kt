@@ -96,7 +96,7 @@ private fun render(bundle: File, request: File) {
             screenHeight = height,
             xdpi = dpi,
             ydpi = dpi,
-            density = requireNotNull(Density.getEnum(dpi)) { "Unsupported screen density $dpi" },
+            density = Density.create(dpi),
             orientation = if (landscape) ScreenOrientation.LANDSCAPE else ScreenOrientation.PORTRAIT,
             uiMode = if (tv) UiMode.TELEVISION else UiMode.NORMAL,
             touchScreen = if (tv) TouchScreen.NOTOUCH else TouchScreen.FINGER,

@@ -27,7 +27,7 @@ import app.androidxml.viewer.layout.ComponentState
 import app.androidxml.viewer.layout.LayoutOptions
 import app.androidxml.viewer.layout.PreviewDevice
 import app.androidxml.viewer.layout.deviceProfiles
-import app.androidxml.viewer.layout.supportedDensities
+import app.androidxml.viewer.layout.previewDensityRange
 import app.androidxml.viewer.xml.ValueRow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -161,7 +161,7 @@ fun PreviewSettings(initial: LayoutOptions, components: List<String>, close: () 
     var profile by remember { mutableStateOf(deviceProfiles.entries.firstOrNull { it.value == initial.device }?.key ?: custom) }
     var width by remember { mutableStateOf(initial.device.width.toString()) }
     var height by remember { mutableStateOf(initial.device.height.toString()) }
-    var dpi by remember { mutableStateOf(initial.device.dpi) }
+    var dpiInput by remember { mutableStateOf(initial.device.dpi.toString()) }
     var sizeInDp by remember { mutableStateOf(false) }
     var tv by remember { mutableStateOf(initial.device.tv) }
     var landscape by remember { mutableStateOf(initial.landscape) }
@@ -172,13 +172,15 @@ fun PreviewSettings(initial: LayoutOptions, components: List<String>, close: () 
     var rtl by remember { mutableStateOf(initial.rtl) }
     var component by remember { mutableStateOf(initial.component) }
     var state by remember { mutableStateOf(initial.state) }
-    fun pixels(value: String): Int? = value.toIntOrNull()?.let {
-        if (sizeInDp) (it.toLong() * dpi / 160).coerceIn(Int.MIN_VALUE.toLong(), Int.MAX_VALUE.toLong()).toInt() else it
+    val dpi = dpiInput.toIntOrNull()?.takeIf { it in previewDensityRange }
+    fun pixels(value: String): Int? = value.toIntOrNull()?.let { size ->
+        if (sizeInDp) dpi?.let { (size.toLong() * it / 160).coerceIn(Int.MIN_VALUE.toLong(), Int.MAX_VALUE.toLong()).toInt() } else size
     }
     val w = pixels(width)
     val h = pixels(height)
     val scale = fontScale.toFloatOrNull()
-    val valid = w in 1..4096 && h in 1..4096 && scale != null && scale in .5f..3f && (locale.isBlank() || region.matches(locale))
+    val valid = w in 1..4096 && h in 1..4096 && dpi != null && scale != null && scale in .5f..3f &&
+        (locale.isBlank() || region.matches(locale))
     AlertDialog(
         onDismissRequest = close,
         title = { Text("Android Preview") },
@@ -191,7 +193,7 @@ fun PreviewSettings(initial: LayoutOptions, components: List<String>, close: () 
                             sizeInDp = false
                             width = it.width.toString()
                             height = it.height.toString()
-                            dpi = it.dpi
+                            dpiInput = it.dpi.toString()
                             tv = it.tv
                             landscape = it.width > it.height
                         }
@@ -202,7 +204,7 @@ fun PreviewSettings(initial: LayoutOptions, components: List<String>, close: () 
                     OutlinedTextField(width, { width = it; profile = custom }, Modifier.weight(1f), label = { Text("Width") }, singleLine = true)
                     OutlinedTextField(height, { height = it; profile = custom }, Modifier.weight(1f), label = { Text("Height") }, singleLine = true)
                     Choice(sizeInDp, listOf(false, true), { if (it) "dp" else "px" }) {
-                        if (sizeInDp != it && w != null && h != null) {
+                        if (sizeInDp != it && w != null && h != null && dpi != null) {
                             width = (if (it) w * 160L / dpi else w).toString()
                             height = (if (it) h * 160L / dpi else h).toString()
                         }
@@ -210,7 +212,8 @@ fun PreviewSettings(initial: LayoutOptions, components: List<String>, close: () 
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Choice(dpi, supportedDensities, { "$it DPI" }) { dpi = it; profile = custom }
+                    OutlinedTextField(dpiInput, { dpiInput = it; profile = custom }, Modifier.width(110.dp),
+                        label = { Text("Density (DPI)") }, singleLine = true, isError = dpi == null)
                     if (valid) {
                         val device = PreviewDevice(w!!, h!!, dpi).orient(landscape)
                         Text("${device.width} × ${device.height} px · ${device.width * 160 / dpi} × ${device.height * 160 / dpi} dp", fontSize = 12.sp)
@@ -240,7 +243,7 @@ fun PreviewSettings(initial: LayoutOptions, components: List<String>, close: () 
         },
         confirmButton = {
             Button(enabled = valid, onClick = {
-                apply(LayoutOptions(PreviewDevice(w!!, h!!, dpi, tv), dark, projectTheme.trim(), locale.trim(), scale!!, rtl, landscape, state, component))
+                apply(LayoutOptions(PreviewDevice(w!!, h!!, dpi!!, tv), dark, projectTheme.trim(), locale.trim(), scale!!, rtl, landscape, state, component))
             }) { Text("Apply") }
         },
         dismissButton = { TextButton(onClick = close) { Text("Cancel") } },

@@ -79,7 +79,7 @@ class PngSmokeTest {
         assertEquals(0xff175b92.toInt(), portrait.getRGB(10, 10))
         val tablet = options.copy(device = PreviewDevice(640, 660, 160), landscape = false)
         assertEquals(0xff9966cc.toInt(), image(engine.render(file, XmlKind.LAYOUT, tablet)).getRGB(10, 10))
-        val dense = options.copy(device = PreviewDevice(260, 200, 320))
+        val dense = options.copy(device = PreviewDevice(260, 200, 260))
         assertEquals(0xffd26a41.toInt(), image(engine.render(file, XmlKind.LAYOUT, dense)).getRGB(10, 42))
     }
 

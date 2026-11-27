@@ -93,6 +93,8 @@ val installDist = tasks.register<Sync>("installDist") {
 
 tasks.test {
     dependsOn(installDist)
+    inputs.dir(installDist.map { it.destinationDir }).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(rootProject.file("samples")).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("xmlviewer.worker.bundle", installDist.map { it.destinationDir }.get())
     systemProperty("xmlviewer.samples", rootProject.file("samples"))
 }

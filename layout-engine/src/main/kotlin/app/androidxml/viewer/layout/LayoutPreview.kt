@@ -7,12 +7,13 @@ import java.util.Properties
 import java.util.concurrent.TimeUnit
 
 const val ANDROID_API = 36
+val previewDensityRange = 80..960
 
 enum class ComponentState { Normal, Focused, Selected, Pressed, Disabled, Checked }
 
 data class PreviewDevice(val width: Int, val height: Int, val dpi: Int, val tv: Boolean = false) {
     init {
-        require(width in 1..4096 && height in 1..4096 && dpi in supportedDensities)
+        require(width in 1..4096 && height in 1..4096 && dpi in previewDensityRange)
     }
 
     fun orient(landscape: Boolean): PreviewDevice {
@@ -22,7 +23,6 @@ data class PreviewDevice(val width: Int, val height: Int, val dpi: Int, val tv: 
     }
 }
 
-val supportedDensities = listOf(120, 140, 160, 180, 200, 213, 220, 240, 260, 280, 300, 320, 340, 360, 400, 420, 440, 450, 480, 560, 600, 640)
 val deviceProfiles = linkedMapOf(
     "Android Phone" to PreviewDevice(1080, 1920, 480),
     "Android Tablet" to PreviewDevice(1600, 2560, 320),
