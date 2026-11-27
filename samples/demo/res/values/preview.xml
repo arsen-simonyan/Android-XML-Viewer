@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="preview_surface">#203552</color>
+    <color name="preview_card">#46AB85</color>
+    <string name="preview_title">Rendered by Android</string>
+</resources>
